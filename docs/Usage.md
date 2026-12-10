@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **Currency** | Pointer to **NullableString** |  | [optional] 
 **DurationSeconds** | Pointer to **NullableFloat32** |  | [optional] 
 **InputCharacters** | Pointer to **NullableInt32** |  | [optional] 
+**InputDurationSeconds** | Pointer to **NullableFloat32** |  | [optional] 
 **InputTokens** | Pointer to **NullableInt32** |  | [optional] 
 **OutputCount** | Pointer to **NullableInt32** |  | [optional] 
 **OutputTokens** | Pointer to **NullableInt32** |  | [optional] 
@@ -208,6 +209,41 @@ HasInputCharacters returns a boolean if a field has been set.
 `func (o *Usage) UnsetInputCharacters()`
 
 UnsetInputCharacters ensures that no value is present for InputCharacters, not even an explicit nil
+### GetInputDurationSeconds
+
+`func (o *Usage) GetInputDurationSeconds() float32`
+
+GetInputDurationSeconds returns the InputDurationSeconds field if non-nil, zero value otherwise.
+
+### GetInputDurationSecondsOk
+
+`func (o *Usage) GetInputDurationSecondsOk() (*float32, bool)`
+
+GetInputDurationSecondsOk returns a tuple with the InputDurationSeconds field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetInputDurationSeconds
+
+`func (o *Usage) SetInputDurationSeconds(v float32)`
+
+SetInputDurationSeconds sets InputDurationSeconds field to given value.
+
+### HasInputDurationSeconds
+
+`func (o *Usage) HasInputDurationSeconds() bool`
+
+HasInputDurationSeconds returns a boolean if a field has been set.
+
+### SetInputDurationSecondsNil
+
+`func (o *Usage) SetInputDurationSecondsNil(b bool)`
+
+ SetInputDurationSecondsNil sets the value for InputDurationSeconds to be an explicit nil
+
+### UnsetInputDurationSeconds
+`func (o *Usage) UnsetInputDurationSeconds()`
+
+UnsetInputDurationSeconds ensures that no value is present for InputDurationSeconds, not even an explicit nil
 ### GetInputTokens
 
 `func (o *Usage) GetInputTokens() int32`

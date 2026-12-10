@@ -10629,6 +10629,9 @@ components:
         input_characters:
           nullable: true
           type: integer
+        input_duration_seconds:
+          nullable: true
+          type: number
         input_tokens:
           nullable: true
           type: integer
@@ -10886,6 +10889,13 @@ components:
           nullable: true
           type: integer
         negative_prompt:
+          nullable: true
+          type: string
+        operation:
+          enum:
+          - generate
+          - edit
+          - extend
           nullable: true
           type: string
         seed:

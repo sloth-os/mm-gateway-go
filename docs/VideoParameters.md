@@ -16,6 +16,7 @@ Name | Type | Description | Notes
 **IncludeLastFrame** | Pointer to **NullableBool** |  | [optional] 
 **MotionIntensity** | Pointer to **NullableInt32** |  | [optional] 
 **NegativePrompt** | Pointer to **NullableString** |  | [optional] 
+**Operation** | Pointer to **NullableString** |  | [optional] 
 **Seed** | Pointer to **NullableInt32** |  | [optional] 
 **Watermark** | Pointer to **NullableBool** |  | [optional] 
 
@@ -458,6 +459,41 @@ HasNegativePrompt returns a boolean if a field has been set.
 `func (o *VideoParameters) UnsetNegativePrompt()`
 
 UnsetNegativePrompt ensures that no value is present for NegativePrompt, not even an explicit nil
+### GetOperation
+
+`func (o *VideoParameters) GetOperation() string`
+
+GetOperation returns the Operation field if non-nil, zero value otherwise.
+
+### GetOperationOk
+
+`func (o *VideoParameters) GetOperationOk() (*string, bool)`
+
+GetOperationOk returns a tuple with the Operation field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOperation
+
+`func (o *VideoParameters) SetOperation(v string)`
+
+SetOperation sets Operation field to given value.
+
+### HasOperation
+
+`func (o *VideoParameters) HasOperation() bool`
+
+HasOperation returns a boolean if a field has been set.
+
+### SetOperationNil
+
+`func (o *VideoParameters) SetOperationNil(b bool)`
+
+ SetOperationNil sets the value for Operation to be an explicit nil
+
+### UnsetOperation
+`func (o *VideoParameters) UnsetOperation()`
+
+UnsetOperation ensures that no value is present for Operation, not even an explicit nil
 ### GetSeed
 
 `func (o *VideoParameters) GetSeed() int32`

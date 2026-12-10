@@ -31,6 +31,7 @@ type VideoParameters struct {
 	IncludeLastFrame NullableBool `json:"include_last_frame,omitempty"`
 	MotionIntensity NullableInt32 `json:"motion_intensity,omitempty"`
 	NegativePrompt NullableString `json:"negative_prompt,omitempty"`
+	Operation NullableString `json:"operation,omitempty"`
 	Seed NullableInt32 `json:"seed,omitempty"`
 	Watermark NullableBool `json:"watermark,omitempty"`
 }
@@ -556,6 +557,48 @@ func (o *VideoParameters) UnsetNegativePrompt() {
 	o.NegativePrompt.Unset()
 }
 
+// GetOperation returns the Operation field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *VideoParameters) GetOperation() string {
+	if o == nil || IsNil(o.Operation.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.Operation.Get()
+}
+
+// GetOperationOk returns a tuple with the Operation field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *VideoParameters) GetOperationOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Operation.Get(), o.Operation.IsSet()
+}
+
+// HasOperation returns a boolean if a field has been set.
+func (o *VideoParameters) HasOperation() bool {
+	if o != nil && o.Operation.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetOperation gets a reference to the given NullableString and assigns it to the Operation field.
+func (o *VideoParameters) SetOperation(v string) {
+	o.Operation.Set(&v)
+}
+// SetOperationNil sets the value for Operation to be an explicit nil
+func (o *VideoParameters) SetOperationNil() {
+	o.Operation.Set(nil)
+}
+
+// UnsetOperation ensures that no value is present for Operation, not even an explicit nil
+func (o *VideoParameters) UnsetOperation() {
+	o.Operation.Unset()
+}
+
 // GetSeed returns the Seed field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *VideoParameters) GetSeed() int32 {
 	if o == nil || IsNil(o.Seed.Get()) {
@@ -685,6 +728,9 @@ func (o VideoParameters) ToMap() (map[string]interface{}, error) {
 	}
 	if o.NegativePrompt.IsSet() {
 		toSerialize["negative_prompt"] = o.NegativePrompt.Get()
+	}
+	if o.Operation.IsSet() {
+		toSerialize["operation"] = o.Operation.Get()
 	}
 	if o.Seed.IsSet() {
 		toSerialize["seed"] = o.Seed.Get()

@@ -24,6 +24,7 @@ type Usage struct {
 	Currency NullableString `json:"currency,omitempty"`
 	DurationSeconds NullableFloat32 `json:"duration_seconds,omitempty"`
 	InputCharacters NullableInt32 `json:"input_characters,omitempty"`
+	InputDurationSeconds NullableFloat32 `json:"input_duration_seconds,omitempty"`
 	InputTokens NullableInt32 `json:"input_tokens,omitempty"`
 	OutputCount NullableInt32 `json:"output_count,omitempty"`
 	OutputTokens NullableInt32 `json:"output_tokens,omitempty"`
@@ -260,6 +261,48 @@ func (o *Usage) UnsetInputCharacters() {
 	o.InputCharacters.Unset()
 }
 
+// GetInputDurationSeconds returns the InputDurationSeconds field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *Usage) GetInputDurationSeconds() float32 {
+	if o == nil || IsNil(o.InputDurationSeconds.Get()) {
+		var ret float32
+		return ret
+	}
+	return *o.InputDurationSeconds.Get()
+}
+
+// GetInputDurationSecondsOk returns a tuple with the InputDurationSeconds field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Usage) GetInputDurationSecondsOk() (*float32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.InputDurationSeconds.Get(), o.InputDurationSeconds.IsSet()
+}
+
+// HasInputDurationSeconds returns a boolean if a field has been set.
+func (o *Usage) HasInputDurationSeconds() bool {
+	if o != nil && o.InputDurationSeconds.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetInputDurationSeconds gets a reference to the given NullableFloat32 and assigns it to the InputDurationSeconds field.
+func (o *Usage) SetInputDurationSeconds(v float32) {
+	o.InputDurationSeconds.Set(&v)
+}
+// SetInputDurationSecondsNil sets the value for InputDurationSeconds to be an explicit nil
+func (o *Usage) SetInputDurationSecondsNil() {
+	o.InputDurationSeconds.Set(nil)
+}
+
+// UnsetInputDurationSeconds ensures that no value is present for InputDurationSeconds, not even an explicit nil
+func (o *Usage) UnsetInputDurationSeconds() {
+	o.InputDurationSeconds.Unset()
+}
+
 // GetInputTokens returns the InputTokens field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *Usage) GetInputTokens() int32 {
 	if o == nil || IsNil(o.InputTokens.Get()) {
@@ -453,6 +496,9 @@ func (o Usage) ToMap() (map[string]interface{}, error) {
 	if o.InputCharacters.IsSet() {
 		toSerialize["input_characters"] = o.InputCharacters.Get()
 	}
+	if o.InputDurationSeconds.IsSet() {
+		toSerialize["input_duration_seconds"] = o.InputDurationSeconds.Get()
+	}
 	if o.InputTokens.IsSet() {
 		toSerialize["input_tokens"] = o.InputTokens.Get()
 	}
@@ -492,6 +538,7 @@ func (o *Usage) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "currency")
 		delete(additionalProperties, "duration_seconds")
 		delete(additionalProperties, "input_characters")
+		delete(additionalProperties, "input_duration_seconds")
 		delete(additionalProperties, "input_tokens")
 		delete(additionalProperties, "output_count")
 		delete(additionalProperties, "output_tokens")
