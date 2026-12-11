@@ -20,6 +20,7 @@ var _ MappedNullable = &Usage{}
 // Usage Provider-neutral usage fields shared by all three modalities.
 type Usage struct {
 	Cost NullableFloat32 `json:"cost,omitempty"`
+	// `provider`: the provider reported the cost; `usage`: what the task reports it made (a video's seconds, and the seconds of input video it read) at the model's list price for its size; `estimate`: the routing estimate.
 	CostSource NullableString `json:"cost_source,omitempty"`
 	Currency NullableString `json:"currency,omitempty"`
 	DurationSeconds NullableFloat32 `json:"duration_seconds,omitempty"`

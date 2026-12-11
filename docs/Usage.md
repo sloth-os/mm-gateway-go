@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Cost** | Pointer to **NullableFloat32** |  | [optional] 
-**CostSource** | Pointer to **NullableString** |  | [optional] 
+**CostSource** | Pointer to **NullableString** | &#x60;provider&#x60;: the provider reported the cost; &#x60;usage&#x60;: what the task reports it made (a video&#39;s seconds, and the seconds of input video it read) at the model&#39;s list price for its size; &#x60;estimate&#x60;: the routing estimate. | [optional] 
 **Currency** | Pointer to **NullableString** |  | [optional] 
 **DurationSeconds** | Pointer to **NullableFloat32** |  | [optional] 
 **InputCharacters** | Pointer to **NullableInt32** |  | [optional] 
