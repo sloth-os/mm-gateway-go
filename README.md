@@ -73,10 +73,12 @@ Class | Method | HTTP request | Description
 ------------ | ------------- | ------------- | -------------
 *AudioAPI* | [**CreateAudio**](docs/AudioAPI.md#createaudio) | **Post** /v1/audio | Create a speech task
 *AudioAPI* | [**CreateVoice**](docs/AudioAPI.md#createvoice) | **Post** /v1/voices | Clone a reusable voice
+*AudioAPI* | [**CreateVoiceDesign**](docs/AudioAPI.md#createvoicedesign) | **Post** /v1/voices/designs | Design a reusable voice from a description
 *AudioAPI* | [**EstimateAudio**](docs/AudioAPI.md#estimateaudio) | **Post** /v1/audio/estimate | Estimate a speech request
 *AudioAPI* | [**EstimateVoice**](docs/AudioAPI.md#estimatevoice) | **Post** /v1/voices/estimate | Estimate voice cloning
+*AudioAPI* | [**EstimateVoiceDesign**](docs/AudioAPI.md#estimatevoicedesign) | **Post** /v1/voices/designs/estimate | Estimate voice design
 *AudioAPI* | [**GetAudio**](docs/AudioAPI.md#getaudio) | **Get** /v1/audio/{audio_id} | Retrieve a speech task
-*AudioAPI* | [**GetVoice**](docs/AudioAPI.md#getvoice) | **Get** /v1/voices/{voice_id} | Retrieve a voice or clone task
+*AudioAPI* | [**GetVoice**](docs/AudioAPI.md#getvoice) | **Get** /v1/voices/{voice_id} | Retrieve a voice, or its clone or design task
 *AudioAPI* | [**ListVoices**](docs/AudioAPI.md#listvoices) | **Get** /v1/voices | List usable voice presets and owned clones
 *ImagesAPI* | [**CreateImage**](docs/ImagesAPI.md#createimage) | **Post** /v1/images | Create an image task
 *ImagesAPI* | [**EstimateImage**](docs/ImagesAPI.md#estimateimage) | **Post** /v1/images/estimate | Estimate an image request
@@ -202,6 +204,8 @@ Class | Method | HTTP request | Description
  - [VideoTaskResponse](docs/VideoTaskResponse.md)
  - [VoiceCloneRequest](docs/VoiceCloneRequest.md)
  - [VoiceConsent](docs/VoiceConsent.md)
+ - [VoiceDesignParameters](docs/VoiceDesignParameters.md)
+ - [VoiceDesignRequest](docs/VoiceDesignRequest.md)
  - [VoiceListResponse](docs/VoiceListResponse.md)
  - [VoiceParameters](docs/VoiceParameters.md)
  - [VoiceResponse](docs/VoiceResponse.md)

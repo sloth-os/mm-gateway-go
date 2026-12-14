@@ -6,10 +6,12 @@ Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**CreateAudio**](AudioAPI.md#CreateAudio) | **Post** /v1/audio | Create a speech task
 [**CreateVoice**](AudioAPI.md#CreateVoice) | **Post** /v1/voices | Clone a reusable voice
+[**CreateVoiceDesign**](AudioAPI.md#CreateVoiceDesign) | **Post** /v1/voices/designs | Design a reusable voice from a description
 [**EstimateAudio**](AudioAPI.md#EstimateAudio) | **Post** /v1/audio/estimate | Estimate a speech request
 [**EstimateVoice**](AudioAPI.md#EstimateVoice) | **Post** /v1/voices/estimate | Estimate voice cloning
+[**EstimateVoiceDesign**](AudioAPI.md#EstimateVoiceDesign) | **Post** /v1/voices/designs/estimate | Estimate voice design
 [**GetAudio**](AudioAPI.md#GetAudio) | **Get** /v1/audio/{audio_id} | Retrieve a speech task
-[**GetVoice**](AudioAPI.md#GetVoice) | **Get** /v1/voices/{voice_id} | Retrieve a voice or clone task
+[**GetVoice**](AudioAPI.md#GetVoice) | **Get** /v1/voices/{voice_id} | Retrieve a voice, or its clone or design task
 [**ListVoices**](AudioAPI.md#ListVoices) | **Get** /v1/voices | List usable voice presets and owned clones
 
 
@@ -126,6 +128,72 @@ Other parameters are passed through a pointer to a apiCreateVoiceRequest struct 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **voiceCloneRequest** | [**VoiceCloneRequest**](VoiceCloneRequest.md) |  | 
+ **idempotencyKey** | **string** | Client-generated key used to safely retry this create request. Reuse with a different body returns 409. | 
+
+### Return type
+
+[**VoiceResponse**](VoiceResponse.md)
+
+### Authorization
+
+[BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json, application/problem+json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## CreateVoiceDesign
+
+> VoiceResponse CreateVoiceDesign(ctx).VoiceDesignRequest(voiceDesignRequest).IdempotencyKey(idempotencyKey).Execute()
+
+Design a reusable voice from a description
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/sloth-os/mm-gateway-go"
+)
+
+func main() {
+	voiceDesignRequest := *openapiclient.NewVoiceDesignRequest([]openapiclient.TextInput{*openapiclient.NewTextInput("Text_example", "Type_example")}, *openapiclient.NewVoiceDesignParameters("Name_example")) // VoiceDesignRequest | 
+	idempotencyKey := "idempotencyKey_example" // string | Client-generated key used to safely retry this create request. Reuse with a different body returns 409. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.AudioAPI.CreateVoiceDesign(context.Background()).VoiceDesignRequest(voiceDesignRequest).IdempotencyKey(idempotencyKey).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `AudioAPI.CreateVoiceDesign``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `CreateVoiceDesign`: VoiceResponse
+	fmt.Fprintf(os.Stdout, "Response from `AudioAPI.CreateVoiceDesign`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiCreateVoiceDesignRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **voiceDesignRequest** | [**VoiceDesignRequest**](VoiceDesignRequest.md) |  | 
  **idempotencyKey** | **string** | Client-generated key used to safely retry this create request. Reuse with a different body returns 409. | 
 
 ### Return type
@@ -274,6 +342,70 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## EstimateVoiceDesign
+
+> EstimateResponse EstimateVoiceDesign(ctx).VoiceDesignRequest(voiceDesignRequest).Execute()
+
+Estimate voice design
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/sloth-os/mm-gateway-go"
+)
+
+func main() {
+	voiceDesignRequest := *openapiclient.NewVoiceDesignRequest([]openapiclient.TextInput{*openapiclient.NewTextInput("Text_example", "Type_example")}, *openapiclient.NewVoiceDesignParameters("Name_example")) // VoiceDesignRequest | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.AudioAPI.EstimateVoiceDesign(context.Background()).VoiceDesignRequest(voiceDesignRequest).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `AudioAPI.EstimateVoiceDesign``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `EstimateVoiceDesign`: EstimateResponse
+	fmt.Fprintf(os.Stdout, "Response from `AudioAPI.EstimateVoiceDesign`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiEstimateVoiceDesignRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **voiceDesignRequest** | [**VoiceDesignRequest**](VoiceDesignRequest.md) |  | 
+
+### Return type
+
+[**EstimateResponse**](EstimateResponse.md)
+
+### Authorization
+
+[BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json, application/problem+json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
 ## GetAudio
 
 > AudioTaskResponse GetAudio(ctx, audioId).IfNoneMatch(ifNoneMatch).Execute()
@@ -348,7 +480,7 @@ Name | Type | Description  | Notes
 
 > VoiceResponse GetVoice(ctx, voiceId).IfNoneMatch(ifNoneMatch).Execute()
 
-Retrieve a voice or clone task
+Retrieve a voice, or its clone or design task
 
 ### Example
 

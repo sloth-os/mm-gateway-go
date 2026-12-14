@@ -31,6 +31,8 @@ type VoiceResponse struct {
 	Model NullableString `json:"model,omitempty"`
 	Name string `json:"name"`
 	Object *string `json:"object,omitempty"`
+	// A short sample of the new voice, when its provider returns one (omitted from lists).
+	Preview NullableAudioOutput `json:"preview,omitempty"`
 	Routing NullableRoutingInfo `json:"routing,omitempty"`
 	Status string `json:"status"`
 	Usage NullableUsage `json:"usage,omitempty"`
@@ -409,6 +411,48 @@ func (o *VoiceResponse) SetObject(v string) {
 	o.Object = &v
 }
 
+// GetPreview returns the Preview field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *VoiceResponse) GetPreview() AudioOutput {
+	if o == nil || IsNil(o.Preview.Get()) {
+		var ret AudioOutput
+		return ret
+	}
+	return *o.Preview.Get()
+}
+
+// GetPreviewOk returns a tuple with the Preview field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *VoiceResponse) GetPreviewOk() (*AudioOutput, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Preview.Get(), o.Preview.IsSet()
+}
+
+// HasPreview returns a boolean if a field has been set.
+func (o *VoiceResponse) HasPreview() bool {
+	if o != nil && o.Preview.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPreview gets a reference to the given NullableAudioOutput and assigns it to the Preview field.
+func (o *VoiceResponse) SetPreview(v AudioOutput) {
+	o.Preview.Set(&v)
+}
+// SetPreviewNil sets the value for Preview to be an explicit nil
+func (o *VoiceResponse) SetPreviewNil() {
+	o.Preview.Set(nil)
+}
+
+// UnsetPreview ensures that no value is present for Preview, not even an explicit nil
+func (o *VoiceResponse) UnsetPreview() {
+	o.Preview.Unset()
+}
+
 // GetRouting returns the Routing field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *VoiceResponse) GetRouting() RoutingInfo {
 	if o == nil || IsNil(o.Routing.Get()) {
@@ -583,6 +627,9 @@ func (o VoiceResponse) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Object) {
 		toSerialize["object"] = o.Object
 	}
+	if o.Preview.IsSet() {
+		toSerialize["preview"] = o.Preview.Get()
+	}
 	if o.Routing.IsSet() {
 		toSerialize["routing"] = o.Routing.Get()
 	}
@@ -649,6 +696,7 @@ func (o *VoiceResponse) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "model")
 		delete(additionalProperties, "name")
 		delete(additionalProperties, "object")
+		delete(additionalProperties, "preview")
 		delete(additionalProperties, "routing")
 		delete(additionalProperties, "status")
 		delete(additionalProperties, "usage")

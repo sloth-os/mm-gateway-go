@@ -14,6 +14,7 @@ Name | Type | Description | Notes
 **Model** | Pointer to **NullableString** |  | [optional] 
 **Name** | **string** |  | 
 **Object** | Pointer to **string** |  | [optional] [default to "voice"]
+**Preview** | Pointer to [**NullableAudioOutput**](AudioOutput.md) | A short sample of the new voice, when its provider returns one (omitted from lists). | [optional] 
 **Routing** | Pointer to [**NullableRoutingInfo**](RoutingInfo.md) |  | [optional] 
 **Status** | **string** |  | 
 **Usage** | Pointer to [**NullableUsage**](Usage.md) |  | [optional] 
@@ -313,6 +314,41 @@ SetObject sets Object field to given value.
 
 HasObject returns a boolean if a field has been set.
 
+### GetPreview
+
+`func (o *VoiceResponse) GetPreview() AudioOutput`
+
+GetPreview returns the Preview field if non-nil, zero value otherwise.
+
+### GetPreviewOk
+
+`func (o *VoiceResponse) GetPreviewOk() (*AudioOutput, bool)`
+
+GetPreviewOk returns a tuple with the Preview field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPreview
+
+`func (o *VoiceResponse) SetPreview(v AudioOutput)`
+
+SetPreview sets Preview field to given value.
+
+### HasPreview
+
+`func (o *VoiceResponse) HasPreview() bool`
+
+HasPreview returns a boolean if a field has been set.
+
+### SetPreviewNil
+
+`func (o *VoiceResponse) SetPreviewNil(b bool)`
+
+ SetPreviewNil sets the value for Preview to be an explicit nil
+
+### UnsetPreview
+`func (o *VoiceResponse) UnsetPreview()`
+
+UnsetPreview ensures that no value is present for Preview, not even an explicit nil
 ### GetRouting
 
 `func (o *VoiceResponse) GetRouting() RoutingInfo`

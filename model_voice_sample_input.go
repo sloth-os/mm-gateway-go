@@ -21,6 +21,10 @@ var _ MappedNullable = &VoiceSampleInput{}
 
 // VoiceSampleInput struct for VoiceSampleInput
 type VoiceSampleInput struct {
+	// `sample`: a recording of the speaker to clone. `prompt`: one short extra clip of the same speaker, with its `transcript`, that steers similarity and stability (MiniMax: under 8 s).
+	Role *string `json:"role,omitempty"`
+	// What the clip says. On a `sample`, providers that check it (MiniMax: up to 200 characters) reject a recording whose speech does not match; a `prompt` clip requires it.
+	Transcript NullableString `json:"transcript,omitempty" validate:"regexp=.*\\S.*"`
 	Type string `json:"type"`
 	// Absolute media URI. Inline media uses a base64 data URI.
 	Uri string `json:"uri"`
@@ -34,6 +38,8 @@ type _VoiceSampleInput VoiceSampleInput
 // will change when the set of required properties is changed
 func NewVoiceSampleInput(type_ string, uri string) *VoiceSampleInput {
 	this := VoiceSampleInput{}
+	var role string = "sample"
+	this.Role = &role
 	this.Type = type_
 	this.Uri = uri
 	return &this
@@ -44,7 +50,83 @@ func NewVoiceSampleInput(type_ string, uri string) *VoiceSampleInput {
 // but it doesn't guarantee that properties required by API are set
 func NewVoiceSampleInputWithDefaults() *VoiceSampleInput {
 	this := VoiceSampleInput{}
+	var role string = "sample"
+	this.Role = &role
 	return &this
+}
+
+// GetRole returns the Role field value if set, zero value otherwise.
+func (o *VoiceSampleInput) GetRole() string {
+	if o == nil || IsNil(o.Role) {
+		var ret string
+		return ret
+	}
+	return *o.Role
+}
+
+// GetRoleOk returns a tuple with the Role field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *VoiceSampleInput) GetRoleOk() (*string, bool) {
+	if o == nil || IsNil(o.Role) {
+		return nil, false
+	}
+	return o.Role, true
+}
+
+// HasRole returns a boolean if a field has been set.
+func (o *VoiceSampleInput) HasRole() bool {
+	if o != nil && !IsNil(o.Role) {
+		return true
+	}
+
+	return false
+}
+
+// SetRole gets a reference to the given string and assigns it to the Role field.
+func (o *VoiceSampleInput) SetRole(v string) {
+	o.Role = &v
+}
+
+// GetTranscript returns the Transcript field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *VoiceSampleInput) GetTranscript() string {
+	if o == nil || IsNil(o.Transcript.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.Transcript.Get()
+}
+
+// GetTranscriptOk returns a tuple with the Transcript field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *VoiceSampleInput) GetTranscriptOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Transcript.Get(), o.Transcript.IsSet()
+}
+
+// HasTranscript returns a boolean if a field has been set.
+func (o *VoiceSampleInput) HasTranscript() bool {
+	if o != nil && o.Transcript.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetTranscript gets a reference to the given NullableString and assigns it to the Transcript field.
+func (o *VoiceSampleInput) SetTranscript(v string) {
+	o.Transcript.Set(&v)
+}
+// SetTranscriptNil sets the value for Transcript to be an explicit nil
+func (o *VoiceSampleInput) SetTranscriptNil() {
+	o.Transcript.Set(nil)
+}
+
+// UnsetTranscript ensures that no value is present for Transcript, not even an explicit nil
+func (o *VoiceSampleInput) UnsetTranscript() {
+	o.Transcript.Unset()
 }
 
 // GetType returns the Type field value
@@ -105,6 +187,12 @@ func (o VoiceSampleInput) MarshalJSON() ([]byte, error) {
 
 func (o VoiceSampleInput) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.Role) {
+		toSerialize["role"] = o.Role
+	}
+	if o.Transcript.IsSet() {
+		toSerialize["transcript"] = o.Transcript.Get()
+	}
 	toSerialize["type"] = o.Type
 	toSerialize["uri"] = o.Uri
 	return toSerialize, nil

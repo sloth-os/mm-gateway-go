@@ -22,7 +22,13 @@ var _ MappedNullable = &VoiceParameters{}
 // VoiceParameters struct for VoiceParameters
 type VoiceParameters struct {
 	Description NullableString `json:"description,omitempty"`
+	// ISO 639 language code, optionally with a region (`en`, `en-GB`).
+	Language NullableString `json:"language,omitempty" validate:"regexp=^[a-z]{2\\,3}(-[A-Za-z0-9]{2\\,8})*$"`
 	Name string `json:"name" validate:"regexp=.*\\S.*"`
+	// Level the sample's loudness before cloning.
+	NormalizeVolume NullableBool `json:"normalize_volume,omitempty"`
+	// Text the new voice reads once, returned as the voice's `preview` (billed as speech).
+	PreviewText NullableString `json:"preview_text,omitempty" validate:"regexp=.*\\S.*"`
 	RemoveBackgroundNoise NullableBool `json:"remove_background_noise,omitempty"`
 }
 
@@ -88,6 +94,48 @@ func (o *VoiceParameters) UnsetDescription() {
 	o.Description.Unset()
 }
 
+// GetLanguage returns the Language field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *VoiceParameters) GetLanguage() string {
+	if o == nil || IsNil(o.Language.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.Language.Get()
+}
+
+// GetLanguageOk returns a tuple with the Language field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *VoiceParameters) GetLanguageOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Language.Get(), o.Language.IsSet()
+}
+
+// HasLanguage returns a boolean if a field has been set.
+func (o *VoiceParameters) HasLanguage() bool {
+	if o != nil && o.Language.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetLanguage gets a reference to the given NullableString and assigns it to the Language field.
+func (o *VoiceParameters) SetLanguage(v string) {
+	o.Language.Set(&v)
+}
+// SetLanguageNil sets the value for Language to be an explicit nil
+func (o *VoiceParameters) SetLanguageNil() {
+	o.Language.Set(nil)
+}
+
+// UnsetLanguage ensures that no value is present for Language, not even an explicit nil
+func (o *VoiceParameters) UnsetLanguage() {
+	o.Language.Unset()
+}
+
 // GetName returns the Name field value
 func (o *VoiceParameters) GetName() string {
 	if o == nil {
@@ -110,6 +158,90 @@ func (o *VoiceParameters) GetNameOk() (*string, bool) {
 // SetName sets field value
 func (o *VoiceParameters) SetName(v string) {
 	o.Name = v
+}
+
+// GetNormalizeVolume returns the NormalizeVolume field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *VoiceParameters) GetNormalizeVolume() bool {
+	if o == nil || IsNil(o.NormalizeVolume.Get()) {
+		var ret bool
+		return ret
+	}
+	return *o.NormalizeVolume.Get()
+}
+
+// GetNormalizeVolumeOk returns a tuple with the NormalizeVolume field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *VoiceParameters) GetNormalizeVolumeOk() (*bool, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.NormalizeVolume.Get(), o.NormalizeVolume.IsSet()
+}
+
+// HasNormalizeVolume returns a boolean if a field has been set.
+func (o *VoiceParameters) HasNormalizeVolume() bool {
+	if o != nil && o.NormalizeVolume.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetNormalizeVolume gets a reference to the given NullableBool and assigns it to the NormalizeVolume field.
+func (o *VoiceParameters) SetNormalizeVolume(v bool) {
+	o.NormalizeVolume.Set(&v)
+}
+// SetNormalizeVolumeNil sets the value for NormalizeVolume to be an explicit nil
+func (o *VoiceParameters) SetNormalizeVolumeNil() {
+	o.NormalizeVolume.Set(nil)
+}
+
+// UnsetNormalizeVolume ensures that no value is present for NormalizeVolume, not even an explicit nil
+func (o *VoiceParameters) UnsetNormalizeVolume() {
+	o.NormalizeVolume.Unset()
+}
+
+// GetPreviewText returns the PreviewText field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *VoiceParameters) GetPreviewText() string {
+	if o == nil || IsNil(o.PreviewText.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.PreviewText.Get()
+}
+
+// GetPreviewTextOk returns a tuple with the PreviewText field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *VoiceParameters) GetPreviewTextOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.PreviewText.Get(), o.PreviewText.IsSet()
+}
+
+// HasPreviewText returns a boolean if a field has been set.
+func (o *VoiceParameters) HasPreviewText() bool {
+	if o != nil && o.PreviewText.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPreviewText gets a reference to the given NullableString and assigns it to the PreviewText field.
+func (o *VoiceParameters) SetPreviewText(v string) {
+	o.PreviewText.Set(&v)
+}
+// SetPreviewTextNil sets the value for PreviewText to be an explicit nil
+func (o *VoiceParameters) SetPreviewTextNil() {
+	o.PreviewText.Set(nil)
+}
+
+// UnsetPreviewText ensures that no value is present for PreviewText, not even an explicit nil
+func (o *VoiceParameters) UnsetPreviewText() {
+	o.PreviewText.Unset()
 }
 
 // GetRemoveBackgroundNoise returns the RemoveBackgroundNoise field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -167,7 +299,16 @@ func (o VoiceParameters) ToMap() (map[string]interface{}, error) {
 	if o.Description.IsSet() {
 		toSerialize["description"] = o.Description.Get()
 	}
+	if o.Language.IsSet() {
+		toSerialize["language"] = o.Language.Get()
+	}
 	toSerialize["name"] = o.Name
+	if o.NormalizeVolume.IsSet() {
+		toSerialize["normalize_volume"] = o.NormalizeVolume.Get()
+	}
+	if o.PreviewText.IsSet() {
+		toSerialize["preview_text"] = o.PreviewText.Get()
+	}
 	if o.RemoveBackgroundNoise.IsSet() {
 		toSerialize["remove_background_noise"] = o.RemoveBackgroundNoise.Get()
 	}

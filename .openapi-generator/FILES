@@ -100,6 +100,8 @@ docs/VideoTaskResponse.md
 docs/VideosAPI.md
 docs/VoiceCloneRequest.md
 docs/VoiceConsent.md
+docs/VoiceDesignParameters.md
+docs/VoiceDesignRequest.md
 docs/VoiceListResponse.md
 docs/VoiceParameters.md
 docs/VoiceResponse.md
@@ -186,6 +188,8 @@ model_video_request.go
 model_video_task_response.go
 model_voice_clone_request.go
 model_voice_consent.go
+model_voice_design_parameters.go
+model_voice_design_request.go
 model_voice_list_response.go
 model_voice_parameters.go
 model_voice_response.go

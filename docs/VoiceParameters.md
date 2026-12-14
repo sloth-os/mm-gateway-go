@@ -5,7 +5,10 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Description** | Pointer to **NullableString** |  | [optional] 
+**Language** | Pointer to **NullableString** | ISO 639 language code, optionally with a region (&#x60;en&#x60;, &#x60;en-GB&#x60;). | [optional] 
 **Name** | **string** |  | 
+**NormalizeVolume** | Pointer to **NullableBool** | Level the sample&#39;s loudness before cloning. | [optional] 
+**PreviewText** | Pointer to **NullableString** | Text the new voice reads once, returned as the voice&#39;s &#x60;preview&#x60; (billed as speech). | [optional] 
 **RemoveBackgroundNoise** | Pointer to **NullableBool** |  | [optional] 
 
 ## Methods
@@ -62,6 +65,41 @@ HasDescription returns a boolean if a field has been set.
 `func (o *VoiceParameters) UnsetDescription()`
 
 UnsetDescription ensures that no value is present for Description, not even an explicit nil
+### GetLanguage
+
+`func (o *VoiceParameters) GetLanguage() string`
+
+GetLanguage returns the Language field if non-nil, zero value otherwise.
+
+### GetLanguageOk
+
+`func (o *VoiceParameters) GetLanguageOk() (*string, bool)`
+
+GetLanguageOk returns a tuple with the Language field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetLanguage
+
+`func (o *VoiceParameters) SetLanguage(v string)`
+
+SetLanguage sets Language field to given value.
+
+### HasLanguage
+
+`func (o *VoiceParameters) HasLanguage() bool`
+
+HasLanguage returns a boolean if a field has been set.
+
+### SetLanguageNil
+
+`func (o *VoiceParameters) SetLanguageNil(b bool)`
+
+ SetLanguageNil sets the value for Language to be an explicit nil
+
+### UnsetLanguage
+`func (o *VoiceParameters) UnsetLanguage()`
+
+UnsetLanguage ensures that no value is present for Language, not even an explicit nil
 ### GetName
 
 `func (o *VoiceParameters) GetName() string`
@@ -82,6 +120,76 @@ and a boolean to check if the value has been set.
 SetName sets Name field to given value.
 
 
+### GetNormalizeVolume
+
+`func (o *VoiceParameters) GetNormalizeVolume() bool`
+
+GetNormalizeVolume returns the NormalizeVolume field if non-nil, zero value otherwise.
+
+### GetNormalizeVolumeOk
+
+`func (o *VoiceParameters) GetNormalizeVolumeOk() (*bool, bool)`
+
+GetNormalizeVolumeOk returns a tuple with the NormalizeVolume field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetNormalizeVolume
+
+`func (o *VoiceParameters) SetNormalizeVolume(v bool)`
+
+SetNormalizeVolume sets NormalizeVolume field to given value.
+
+### HasNormalizeVolume
+
+`func (o *VoiceParameters) HasNormalizeVolume() bool`
+
+HasNormalizeVolume returns a boolean if a field has been set.
+
+### SetNormalizeVolumeNil
+
+`func (o *VoiceParameters) SetNormalizeVolumeNil(b bool)`
+
+ SetNormalizeVolumeNil sets the value for NormalizeVolume to be an explicit nil
+
+### UnsetNormalizeVolume
+`func (o *VoiceParameters) UnsetNormalizeVolume()`
+
+UnsetNormalizeVolume ensures that no value is present for NormalizeVolume, not even an explicit nil
+### GetPreviewText
+
+`func (o *VoiceParameters) GetPreviewText() string`
+
+GetPreviewText returns the PreviewText field if non-nil, zero value otherwise.
+
+### GetPreviewTextOk
+
+`func (o *VoiceParameters) GetPreviewTextOk() (*string, bool)`
+
+GetPreviewTextOk returns a tuple with the PreviewText field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPreviewText
+
+`func (o *VoiceParameters) SetPreviewText(v string)`
+
+SetPreviewText sets PreviewText field to given value.
+
+### HasPreviewText
+
+`func (o *VoiceParameters) HasPreviewText() bool`
+
+HasPreviewText returns a boolean if a field has been set.
+
+### SetPreviewTextNil
+
+`func (o *VoiceParameters) SetPreviewTextNil(b bool)`
+
+ SetPreviewTextNil sets the value for PreviewText to be an explicit nil
+
+### UnsetPreviewText
+`func (o *VoiceParameters) UnsetPreviewText()`
+
+UnsetPreviewText ensures that no value is present for PreviewText, not even an explicit nil
 ### GetRemoveBackgroundNoise
 
 `func (o *VoiceParameters) GetRemoveBackgroundNoise() bool`
