@@ -24,7 +24,7 @@ type VoiceDesignParameters struct {
 	// ISO 639 language code, optionally with a region (`en`, `en-GB`).
 	Language NullableString `json:"language,omitempty" validate:"regexp=^[a-z]{2\\,3}(-[A-Za-z0-9]{2\\,8})*$"`
 	Name string `json:"name" validate:"regexp=.*\\S.*"`
-	// What the designed voice reads in its preview. MiniMax (up to 500 characters) and DashScope (15-200) require it, ElevenLabs takes 100-1,000 or writes its own, and Gemini writes its own and accepts none.
+	// What the designed voice reads in its preview. MiniMax (up to 500 characters) and DashScope (15-200) require it, ElevenLabs takes 100-1,000 and Fish Audio up to 150 or writes its own, and Gemini writes its own and accepts none.
 	PreviewText NullableString `json:"preview_text,omitempty" validate:"regexp=.*\\S.*"`
 }
 
