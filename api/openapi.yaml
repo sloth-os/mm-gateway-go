@@ -1,6 +1,7 @@
 openapi: 3.1.0
 info:
-  description: "Provider-neutral image, video, music, speech and voice cloning gateway."
+  description: "Provider-neutral image, video, music, speech, voice cloning and transcription\
+    \ gateway."
   title: mm-gateway
   version: 0.1.0
 servers:
@@ -4598,6 +4599,7 @@ paths:
           - music
           - audio
           - voice
+          - transcription
           nullable: true
           type: string
         style: form
@@ -4845,18 +4847,21 @@ paths:
     get:
       operationId: listModels
       parameters:
-      - description: Filter models by output modality.
+      - description: "Filter models by modality (what the model makes; `transcription`:\
+          \ transcripts)."
         explode: true
         in: query
         name: modality
         required: false
         schema:
-          description: Filter models by output modality.
+          description: "Filter models by modality (what the model makes; `transcription`:\
+            \ transcripts)."
           enum:
           - image
           - video
           - music
           - audio
+          - transcription
           nullable: true
           type: string
         style: form
@@ -5081,18 +5086,21 @@ paths:
         The same catalogue drives auto-routing when a request omits ``model``.
       operationId: listModelLimits
       parameters:
-      - description: Filter models by output modality.
+      - description: "Filter models by modality (what the model makes; `transcription`:\
+          \ transcripts)."
         explode: true
         in: query
         name: modality
         required: false
         schema:
-          description: Filter models by output modality.
+          description: "Filter models by modality (what the model makes; `transcription`:\
+            \ transcripts)."
           enum:
           - image
           - video
           - music
           - audio
+          - transcription
           nullable: true
           type: string
         style: form
@@ -5953,6 +5961,641 @@ paths:
       summary: Retrieve a music task
       tags:
       - music
+  /v1/transcriptions:
+    post:
+      operationId: createTranscription
+      parameters:
+      - description: Client-generated key used to safely retry this create request.
+          Reuse with a different body returns 409.
+        explode: false
+        in: header
+        name: Idempotency-Key
+        required: false
+        schema:
+          description: Client-generated key used to safely retry this create request.
+            Reuse with a different body returns 409.
+          maxLength: 255
+          minLength: 1
+          nullable: true
+          type: string
+        style: simple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TranscriptionRequest"
+        required: true
+      responses:
+        "202":
+          content:
+            application/json:
+              example:
+                created_at: 2026-12-17T12:00:00Z
+                id: trn_01HZX4J3K7NQ8X2V9Y6R5W4T3P
+                links:
+                  self: https://gateway.example.test/v1/transcriptions/trn_01HZX4J3K7NQ8X2V9Y6R5W4T3P
+                metadata: {}
+                model: gateway-transcription-pro
+                object: transcription
+                outputs: []
+                status: pending
+              schema:
+                $ref: "#/components/schemas/TranscriptionTaskResponse"
+          description: Transcription accepted.
+          headers:
+            ETag:
+              description: Version identifier for conditional polling.
+              explode: false
+              schema:
+                type: string
+              style: simple
+            Idempotency-Replayed:
+              description: true when the response replays an earlier create request.
+              explode: false
+              schema:
+                type: boolean
+              style: simple
+            Link:
+              description: Canonical task URL with rel="self".
+              explode: false
+              schema:
+                type: string
+              style: simple
+            Location:
+              description: Canonical URL of the created task resource.
+              explode: false
+              schema:
+                format: uri
+                type: string
+              style: simple
+            Retry-After:
+              description: Suggested number of seconds before polling again.
+              explode: false
+              schema:
+                minimum: 1
+                type: integer
+              style: simple
+        "400":
+          content:
+            application/problem+json:
+              examples:
+                error:
+                  summary: Invalid request
+                  value:
+                    code: invalid_request_error
+                    detail: The routing profile is unavailable.
+                    instance: /v1/transcriptions
+                    request_id: req_01HZX4J3K7NQ8X2V9Y6R5W4T3P
+                    status: 400
+                    title: Invalid Request Error
+                    type: urn:mm-gateway:problem:invalid_request_error
+              schema:
+                $ref: "#/components/schemas/ProblemDetail"
+          description: Invalid request (invalid_request_error / unsupported_feature).
+        "401":
+          content:
+            application/problem+json:
+              examples:
+                error:
+                  summary: Missing API key
+                  value:
+                    code: unauthorized
+                    detail: "Missing API key. Send an 'Authorization: Bearer <token>'\
+                      \ header."
+                    instance: /v1/transcriptions
+                    request_id: req_01HZX4J3K7NQ8X2V9Y6R5W4T3P
+                    status: 401
+                    title: Unauthorized
+                    type: urn:mm-gateway:problem:unauthorized
+              schema:
+                $ref: "#/components/schemas/ProblemDetail"
+          description: Missing or unknown API key (unauthorized).
+        "403":
+          content:
+            application/problem+json:
+              examples:
+                error:
+                  summary: Forbidden
+                  value:
+                    code: forbidden
+                    detail: The API key is not allowed to perform this request.
+                    instance: /v1/transcriptions
+                    request_id: req_01HZX4J3K7NQ8X2V9Y6R5W4T3P
+                    status: 403
+                    title: Forbidden
+                    type: urn:mm-gateway:problem:forbidden
+              schema:
+                $ref: "#/components/schemas/ProblemDetail"
+          description: Key not allowed to perform the request (forbidden).
+        "404":
+          content:
+            application/problem+json:
+              examples:
+                error:
+                  summary: Unknown task
+                  value:
+                    code: task_not_found
+                    detail: image task img_unknown not found
+                    instance: /v1/transcriptions
+                    request_id: req_01HZX4J3K7NQ8X2V9Y6R5W4T3P
+                    status: 404
+                    title: Task Not Found
+                    type: urn:mm-gateway:problem:task_not_found
+              schema:
+                $ref: "#/components/schemas/ProblemDetail"
+          description: Model or task not found.
+        "409":
+          content:
+            application/problem+json:
+              examples:
+                error:
+                  summary: Idempotency conflict
+                  value:
+                    code: idempotency_conflict
+                    detail: The Idempotency-Key was already used with a different
+                      request.
+                    instance: /v1/transcriptions
+                    request_id: req_01HZX4J3K7NQ8X2V9Y6R5W4T3P
+                    status: 409
+                    title: Idempotency Conflict
+                    type: urn:mm-gateway:problem:idempotency_conflict
+              schema:
+                $ref: "#/components/schemas/ProblemDetail"
+          description: Idempotency key conflicts with an earlier request.
+        "422":
+          content:
+            application/problem+json:
+              examples:
+                error:
+                  summary: Validation failed
+                  value:
+                    code: validation_error
+                    detail: Request validation failed.
+                    errors:
+                    - loc:
+                      - body
+                      - model
+                      msg: Field required
+                      type: missing
+                    instance: /v1/transcriptions
+                    request_id: req_01HZX4J3K7NQ8X2V9Y6R5W4T3P
+                    status: 422
+                    title: Validation Error
+                    type: urn:mm-gateway:problem:validation_error
+              schema:
+                $ref: "#/components/schemas/ProblemDetail"
+          description: Validation Error
+        "502":
+          content:
+            application/problem+json:
+              examples:
+                error:
+                  summary: Generation service error
+                  value:
+                    code: generation_service_error
+                    detail: The generation service returned an error.
+                    instance: /v1/transcriptions
+                    request_id: req_01HZX4J3K7NQ8X2V9Y6R5W4T3P
+                    status: 502
+                    title: Generation Service Error
+                    type: urn:mm-gateway:problem:generation_service_error
+              schema:
+                $ref: "#/components/schemas/ProblemDetail"
+          description: Generation service returned an error.
+        "503":
+          content:
+            application/problem+json:
+              examples:
+                error:
+                  summary: Generation service unavailable
+                  value:
+                    code: generation_service_unavailable
+                    detail: No generation service is available for this request.
+                    instance: /v1/transcriptions
+                    request_id: req_01HZX4J3K7NQ8X2V9Y6R5W4T3P
+                    status: 503
+                    title: Generation Service Unavailable
+                    type: urn:mm-gateway:problem:generation_service_unavailable
+              schema:
+                $ref: "#/components/schemas/ProblemDetail"
+          description: No usable generation service is configured.
+        "504":
+          content:
+            application/problem+json:
+              examples:
+                error:
+                  summary: Generation service timeout
+                  value:
+                    code: generation_service_timeout
+                    detail: The generation service timed out.
+                    instance: /v1/transcriptions
+                    request_id: req_01HZX4J3K7NQ8X2V9Y6R5W4T3P
+                    status: 504
+                    title: Generation Service Timeout
+                    type: urn:mm-gateway:problem:generation_service_timeout
+              schema:
+                $ref: "#/components/schemas/ProblemDetail"
+          description: Generation service timed out.
+      security:
+      - BearerAuth: []
+      summary: Create a transcription task
+      tags:
+      - transcription
+  /v1/transcriptions/estimate:
+    post:
+      operationId: estimateTranscription
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TranscriptionRequest"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/EstimateResponse"
+          description: "How auto mode would route the request, and its estimated cost."
+        "400":
+          content:
+            application/problem+json:
+              examples:
+                error:
+                  summary: Invalid request
+                  value:
+                    code: invalid_request_error
+                    detail: The routing profile is unavailable.
+                    instance: /v1/transcriptions/estimate
+                    request_id: req_01HZX4J3K7NQ8X2V9Y6R5W4T3P
+                    status: 400
+                    title: Invalid Request Error
+                    type: urn:mm-gateway:problem:invalid_request_error
+              schema:
+                $ref: "#/components/schemas/ProblemDetail"
+          description: Invalid request (invalid_request_error / unsupported_feature).
+        "401":
+          content:
+            application/problem+json:
+              examples:
+                error:
+                  summary: Missing API key
+                  value:
+                    code: unauthorized
+                    detail: "Missing API key. Send an 'Authorization: Bearer <token>'\
+                      \ header."
+                    instance: /v1/transcriptions/estimate
+                    request_id: req_01HZX4J3K7NQ8X2V9Y6R5W4T3P
+                    status: 401
+                    title: Unauthorized
+                    type: urn:mm-gateway:problem:unauthorized
+              schema:
+                $ref: "#/components/schemas/ProblemDetail"
+          description: Missing or unknown API key (unauthorized).
+        "403":
+          content:
+            application/problem+json:
+              examples:
+                error:
+                  summary: Forbidden
+                  value:
+                    code: forbidden
+                    detail: The API key is not allowed to perform this request.
+                    instance: /v1/transcriptions/estimate
+                    request_id: req_01HZX4J3K7NQ8X2V9Y6R5W4T3P
+                    status: 403
+                    title: Forbidden
+                    type: urn:mm-gateway:problem:forbidden
+              schema:
+                $ref: "#/components/schemas/ProblemDetail"
+          description: Key not allowed to perform the request (forbidden).
+        "404":
+          content:
+            application/problem+json:
+              examples:
+                error:
+                  summary: Unknown task
+                  value:
+                    code: task_not_found
+                    detail: image task img_unknown not found
+                    instance: /v1/transcriptions/estimate
+                    request_id: req_01HZX4J3K7NQ8X2V9Y6R5W4T3P
+                    status: 404
+                    title: Task Not Found
+                    type: urn:mm-gateway:problem:task_not_found
+              schema:
+                $ref: "#/components/schemas/ProblemDetail"
+          description: Model or task not found.
+        "422":
+          content:
+            application/problem+json:
+              examples:
+                error:
+                  summary: Validation failed
+                  value:
+                    code: validation_error
+                    detail: Request validation failed.
+                    errors:
+                    - loc:
+                      - body
+                      - model
+                      msg: Field required
+                      type: missing
+                    instance: /v1/transcriptions/estimate
+                    request_id: req_01HZX4J3K7NQ8X2V9Y6R5W4T3P
+                    status: 422
+                    title: Validation Error
+                    type: urn:mm-gateway:problem:validation_error
+              schema:
+                $ref: "#/components/schemas/ProblemDetail"
+          description: Validation Error
+        "502":
+          content:
+            application/problem+json:
+              examples:
+                error:
+                  summary: Generation service error
+                  value:
+                    code: generation_service_error
+                    detail: The generation service returned an error.
+                    instance: /v1/transcriptions/estimate
+                    request_id: req_01HZX4J3K7NQ8X2V9Y6R5W4T3P
+                    status: 502
+                    title: Generation Service Error
+                    type: urn:mm-gateway:problem:generation_service_error
+              schema:
+                $ref: "#/components/schemas/ProblemDetail"
+          description: Generation service returned an error.
+        "503":
+          content:
+            application/problem+json:
+              examples:
+                error:
+                  summary: Generation service unavailable
+                  value:
+                    code: generation_service_unavailable
+                    detail: No generation service is available for this request.
+                    instance: /v1/transcriptions/estimate
+                    request_id: req_01HZX4J3K7NQ8X2V9Y6R5W4T3P
+                    status: 503
+                    title: Generation Service Unavailable
+                    type: urn:mm-gateway:problem:generation_service_unavailable
+              schema:
+                $ref: "#/components/schemas/ProblemDetail"
+          description: No usable generation service is configured.
+        "504":
+          content:
+            application/problem+json:
+              examples:
+                error:
+                  summary: Generation service timeout
+                  value:
+                    code: generation_service_timeout
+                    detail: The generation service timed out.
+                    instance: /v1/transcriptions/estimate
+                    request_id: req_01HZX4J3K7NQ8X2V9Y6R5W4T3P
+                    status: 504
+                    title: Generation Service Timeout
+                    type: urn:mm-gateway:problem:generation_service_timeout
+              schema:
+                $ref: "#/components/schemas/ProblemDetail"
+          description: Generation service timed out.
+      security:
+      - BearerAuth: []
+      summary: Estimate a transcription request
+      tags:
+      - transcription
+  /v1/transcriptions/{transcription_id}:
+    get:
+      operationId: getTranscription
+      parameters:
+      - description: Opaque transcription id.
+        explode: false
+        in: path
+        name: transcription_id
+        required: true
+        schema:
+          description: Opaque transcription id.
+          title: Transcription Id
+          type: string
+        style: simple
+      - description: Previously returned ETag; unchanged resources return 304.
+        explode: false
+        in: header
+        name: If-None-Match
+        required: false
+        schema:
+          description: Previously returned ETag; unchanged resources return 304.
+          nullable: true
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              example:
+                completed_at: 2026-12-17T12:00:03Z
+                created_at: 2026-12-17T12:00:00Z
+                id: trn_01HZX4J3K7NQ8X2V9Y6R5W4T3P
+                links:
+                  self: https://gateway.example.test/v1/transcriptions/trn_01HZX4J3K7NQ8X2V9Y6R5W4T3P
+                metadata: {}
+                model: gateway-transcription-pro
+                object: transcription
+                outputs:
+                - duration_seconds: 4.2
+                  language: en
+                  segments:
+                  - end_seconds: 2.1
+                    speaker: speaker_0
+                    start_seconds: 0.0
+                    text: Thanks for calling. How can I help?
+                  - end_seconds: 4.2
+                    speaker: speaker_1
+                    start_seconds: 2.4
+                    text: My order hasn't arrived.
+                  text: |-
+                    Thanks for calling. How can I help?
+                    My order hasn't arrived.
+                status: succeeded
+                usage:
+                  cost: 3.15E-4
+                  cost_source: usage
+                  currency: USD
+                  input_duration_seconds: 4.2
+              schema:
+                $ref: "#/components/schemas/TranscriptionTaskResponse"
+          description: Current transcription state.
+          headers:
+            ETag:
+              description: Version identifier for conditional polling.
+              explode: false
+              schema:
+                type: string
+              style: simple
+            Link:
+              description: Canonical task URL with rel="self".
+              explode: false
+              schema:
+                type: string
+              style: simple
+            Retry-After:
+              description: Suggested number of seconds before polling again.
+              explode: false
+              schema:
+                minimum: 1
+                type: integer
+              style: simple
+        "304":
+          description: Unchanged transcription.
+        "400":
+          content:
+            application/problem+json:
+              examples:
+                error:
+                  summary: Invalid request
+                  value:
+                    code: invalid_request_error
+                    detail: The routing profile is unavailable.
+                    instance: "/v1/transcriptions/{transcription_id}"
+                    request_id: req_01HZX4J3K7NQ8X2V9Y6R5W4T3P
+                    status: 400
+                    title: Invalid Request Error
+                    type: urn:mm-gateway:problem:invalid_request_error
+              schema:
+                $ref: "#/components/schemas/ProblemDetail"
+          description: Invalid request (invalid_request_error / unsupported_feature).
+        "401":
+          content:
+            application/problem+json:
+              examples:
+                error:
+                  summary: Missing API key
+                  value:
+                    code: unauthorized
+                    detail: "Missing API key. Send an 'Authorization: Bearer <token>'\
+                      \ header."
+                    instance: "/v1/transcriptions/{transcription_id}"
+                    request_id: req_01HZX4J3K7NQ8X2V9Y6R5W4T3P
+                    status: 401
+                    title: Unauthorized
+                    type: urn:mm-gateway:problem:unauthorized
+              schema:
+                $ref: "#/components/schemas/ProblemDetail"
+          description: Missing or unknown API key (unauthorized).
+        "403":
+          content:
+            application/problem+json:
+              examples:
+                error:
+                  summary: Forbidden
+                  value:
+                    code: forbidden
+                    detail: The API key is not allowed to perform this request.
+                    instance: "/v1/transcriptions/{transcription_id}"
+                    request_id: req_01HZX4J3K7NQ8X2V9Y6R5W4T3P
+                    status: 403
+                    title: Forbidden
+                    type: urn:mm-gateway:problem:forbidden
+              schema:
+                $ref: "#/components/schemas/ProblemDetail"
+          description: Key not allowed to perform the request (forbidden).
+        "404":
+          content:
+            application/problem+json:
+              examples:
+                error:
+                  summary: Unknown task
+                  value:
+                    code: task_not_found
+                    detail: image task img_unknown not found
+                    instance: "/v1/transcriptions/{transcription_id}"
+                    request_id: req_01HZX4J3K7NQ8X2V9Y6R5W4T3P
+                    status: 404
+                    title: Task Not Found
+                    type: urn:mm-gateway:problem:task_not_found
+              schema:
+                $ref: "#/components/schemas/ProblemDetail"
+          description: Model or task not found.
+        "422":
+          content:
+            application/problem+json:
+              examples:
+                error:
+                  summary: Validation failed
+                  value:
+                    code: validation_error
+                    detail: Request validation failed.
+                    errors:
+                    - loc:
+                      - body
+                      - model
+                      msg: Field required
+                      type: missing
+                    instance: "/v1/transcriptions/{transcription_id}"
+                    request_id: req_01HZX4J3K7NQ8X2V9Y6R5W4T3P
+                    status: 422
+                    title: Validation Error
+                    type: urn:mm-gateway:problem:validation_error
+              schema:
+                $ref: "#/components/schemas/ProblemDetail"
+          description: Validation Error
+        "502":
+          content:
+            application/problem+json:
+              examples:
+                error:
+                  summary: Generation service error
+                  value:
+                    code: generation_service_error
+                    detail: The generation service returned an error.
+                    instance: "/v1/transcriptions/{transcription_id}"
+                    request_id: req_01HZX4J3K7NQ8X2V9Y6R5W4T3P
+                    status: 502
+                    title: Generation Service Error
+                    type: urn:mm-gateway:problem:generation_service_error
+              schema:
+                $ref: "#/components/schemas/ProblemDetail"
+          description: Generation service returned an error.
+        "503":
+          content:
+            application/problem+json:
+              examples:
+                error:
+                  summary: Generation service unavailable
+                  value:
+                    code: generation_service_unavailable
+                    detail: No generation service is available for this request.
+                    instance: "/v1/transcriptions/{transcription_id}"
+                    request_id: req_01HZX4J3K7NQ8X2V9Y6R5W4T3P
+                    status: 503
+                    title: Generation Service Unavailable
+                    type: urn:mm-gateway:problem:generation_service_unavailable
+              schema:
+                $ref: "#/components/schemas/ProblemDetail"
+          description: No usable generation service is configured.
+        "504":
+          content:
+            application/problem+json:
+              examples:
+                error:
+                  summary: Generation service timeout
+                  value:
+                    code: generation_service_timeout
+                    detail: The generation service timed out.
+                    instance: "/v1/transcriptions/{transcription_id}"
+                    request_id: req_01HZX4J3K7NQ8X2V9Y6R5W4T3P
+                    status: 504
+                    title: Generation Service Timeout
+                    type: urn:mm-gateway:problem:generation_service_timeout
+              schema:
+                $ref: "#/components/schemas/ProblemDetail"
+          description: Generation service timed out.
+      security:
+      - BearerAuth: []
+      summary: Retrieve a transcription task
+      tags:
+      - transcription
   /v1/usage:
     get:
       operationId: getUsage
@@ -8368,6 +9011,7 @@ components:
             - video
             - music
             - audio
+            - transcription
             type: string
           title: Modalities
           type: array
@@ -8457,6 +9101,7 @@ components:
           - video
           - music
           - audio
+          - transcription
           title: Modality
           type: string
         model:
@@ -8923,6 +9568,8 @@ components:
         default_image_tag: default_image_tag
         default_music_backend: default_music_backend
         default_music_tag: default_music_tag
+        default_transcription_backend: default_transcription_backend
+        default_transcription_tag: default_transcription_tag
         default_video_backend: default_video_backend
         default_video_tag: default_video_tag
         deny_tags:
@@ -8966,6 +9613,12 @@ components:
           nullable: true
           type: string
         default_music_tag:
+          nullable: true
+          type: string
+        default_transcription_backend:
+          nullable: true
+          type: string
+        default_transcription_tag:
           nullable: true
           type: string
         default_video_backend:
@@ -9130,6 +9783,7 @@ components:
           - music
           - audio
           - voice
+          - transcription
           title: Modality
           type: string
         model:
@@ -9285,6 +9939,8 @@ components:
           default_image_tag: default_image_tag
           default_music_backend: default_music_backend
           default_music_tag: default_music_tag
+          default_transcription_backend: default_transcription_backend
+          default_transcription_tag: default_transcription_tag
           default_video_backend: default_video_backend
           default_video_tag: default_video_tag
           deny_tags:
@@ -9308,6 +9964,8 @@ components:
           default_image_tag: default_image_tag
           default_music_backend: default_music_backend
           default_music_tag: default_music_tag
+          default_transcription_backend: default_transcription_backend
+          default_transcription_tag: default_transcription_tag
           default_video_backend: default_video_backend
           default_video_tag: default_video_tag
           deny_tags:
@@ -9482,6 +10140,8 @@ components:
             default_image_tag: default_image_tag
             default_music_backend: default_music_backend
             default_music_tag: default_music_tag
+            default_transcription_backend: default_transcription_backend
+            default_transcription_tag: default_transcription_tag
             default_video_backend: default_video_backend
             default_video_tag: default_video_tag
             deny_tags:
@@ -9505,6 +10165,8 @@ components:
             default_image_tag: default_image_tag
             default_music_backend: default_music_backend
             default_music_tag: default_music_tag
+            default_transcription_backend: default_transcription_backend
+            default_transcription_tag: default_transcription_tag
             default_video_backend: default_video_backend
             default_video_tag: default_video_tag
             deny_tags:
@@ -9948,6 +10610,7 @@ components:
           - video
           - music
           - audio
+          - transcription
           title: Modality
           type: string
         object:
@@ -9990,6 +10653,7 @@ components:
           - video
           - music
           - audio
+          - transcription
           title: Modality
           type: string
         object:
@@ -10074,6 +10738,7 @@ components:
           - video
           - music
           - audio
+          - transcription
           title: Modality
           type: string
         model:
@@ -10999,6 +11664,357 @@ components:
       - text
       - type
       title: TextInput
+    TranscriptSegment:
+      additionalProperties: true
+      example:
+        end_seconds: 6.027456183070403
+        speaker: speaker
+        start_seconds: 1.4658129805029452
+        text: text
+      properties:
+        end_seconds:
+          nullable: true
+          type: number
+        speaker:
+          nullable: true
+          type: string
+        start_seconds:
+          nullable: true
+          type: number
+        text:
+          title: Text
+          type: string
+      required:
+      - text
+      title: TranscriptSegment
+    TranscriptWord:
+      additionalProperties: true
+      example:
+        confidence: 5.962133916683182
+        end_seconds: 5.637376656633329
+        speaker: speaker
+        start_seconds: 2.3021358869347655
+        text: text
+      properties:
+        confidence:
+          description: "0-1, where the provider reports it."
+          nullable: true
+          type: number
+        end_seconds:
+          nullable: true
+          type: number
+        speaker:
+          nullable: true
+          type: string
+        start_seconds:
+          nullable: true
+          type: number
+        text:
+          title: Text
+          type: string
+      required:
+      - text
+      title: TranscriptWord
+    TranscriptionAudioInput:
+      additionalProperties: false
+      properties:
+        duration_seconds:
+          description: "The recording's length in seconds, when known. The gateway\
+            \ measures inline WAV, MP3, FLAC, Ogg and MP4/M4A recordings itself. The\
+            \ length rules out models whose limit it exceeds and prices the estimate;\
+            \ the provider's reported length settles the cost."
+          exclusiveMinimum: true
+          maximum: 86400.0
+          minimum: 0.0
+          nullable: true
+          type: number
+        type:
+          enum:
+          - audio
+          title: Type
+          type: string
+        uri:
+          description: "The recording: an HTTP(S) URL, or a base64 audio (or video)\
+            \ data URI of up to 100 MiB."
+          format: uri
+          minLength: 1
+          title: Uri
+          type: string
+      required:
+      - type
+      - uri
+      title: TranscriptionAudioInput
+    TranscriptionOutput:
+      additionalProperties: true
+      example:
+        duration_seconds: 0.8008281904610115
+        language: language
+        segments:
+        - end_seconds: 6.027456183070403
+          speaker: speaker
+          start_seconds: 1.4658129805029452
+          text: text
+        - end_seconds: 6.027456183070403
+          speaker: speaker
+          start_seconds: 1.4658129805029452
+          text: text
+        text: text
+        words:
+        - confidence: 5.962133916683182
+          end_seconds: 5.637376656633329
+          speaker: speaker
+          start_seconds: 2.3021358869347655
+          text: text
+        - confidence: 5.962133916683182
+          end_seconds: 5.637376656633329
+          speaker: speaker
+          start_seconds: 2.3021358869347655
+          text: text
+      properties:
+        duration_seconds:
+          description: The recording's length.
+          nullable: true
+          type: number
+        language:
+          description: "The language spoken, as the provider detected or was told."
+          nullable: true
+          type: string
+        segments:
+          description: "With `timestamps` or `diarization`: the transcript in timed\
+            \ segments."
+          items:
+            $ref: "#/components/schemas/TranscriptSegment"
+          nullable: true
+          type: array
+          default: null
+        text:
+          description: The whole transcript.
+          title: Text
+          type: string
+        words:
+          description: "With `timestamps: word`: each word, timed."
+          items:
+            $ref: "#/components/schemas/TranscriptWord"
+          nullable: true
+          type: array
+          default: null
+      required:
+      - text
+      title: TranscriptionOutput
+    TranscriptionParameters:
+      additionalProperties: false
+      properties:
+        diarization:
+          description: "Label each segment (and word) with its speaker (`speaker_0`,\
+            \ `speaker_1`, ...)."
+          nullable: true
+          type: boolean
+        keyterms:
+          description: "Words and phrases to recognize: names, products, jargon."
+          items:
+            maxLength: 100
+            minLength: 1
+            pattern: .*\S.*
+            type: string
+          maxItems: 100
+          minItems: 1
+          nullable: true
+          type: array
+          default: null
+        language:
+          description: "ISO 639 language code, optionally with a region (`en`, `en-GB`)."
+          nullable: true
+          pattern: "^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$"
+          type: string
+        max_speakers:
+          description: The most speakers to tell apart; needs `diarization`.
+          maximum: 32.0
+          minimum: 1.0
+          nullable: true
+          type: integer
+        prompt:
+          description: "Context for the transcript: the topic, names and their spelling,\
+            \ or the style to follow."
+          maxLength: 4000
+          minLength: 1
+          nullable: true
+          pattern: .*\S.*
+          type: string
+        timestamps:
+          description: "`segment`: the transcript in timed segments; `word`: timed\
+            \ segments and words."
+          enum:
+          - segment
+          - word
+          nullable: true
+          type: string
+      title: TranscriptionParameters
+    TranscriptionRequest:
+      additionalProperties: {}
+      example:
+        input:
+        - type: audio
+          uri: https://cdn.example.test/calls/support-0142.mp3
+        model: gateway-transcription-pro
+        parameters:
+          diarization: true
+          language: en
+          timestamps: segment
+      properties:
+        input:
+          description: The one recording to transcribe.
+          items:
+            $ref: "#/components/schemas/TranscriptionAudioInput"
+          maxItems: 1
+          minItems: 1
+          title: Input
+          type: array
+          default: null
+        metadata:
+          additionalProperties: true
+          description: Client-owned metadata returned unchanged with the task.
+          title: Metadata
+          type: object
+        model:
+          description: "Model id returned by GET /v1/models, or omit / set to `auto`\
+            \ to let the gateway auto-route to a backend whose limits fit the request's\
+            \ input (modalities, dimensions, duration, ...)."
+          nullable: true
+          type: string
+        parameters:
+          $ref: "#/components/schemas/TranscriptionParameters"
+        routing:
+          allOf:
+          - $ref: "#/components/schemas/RoutingDirective"
+          nullable: true
+      required:
+      - input
+      title: TranscriptionRequest
+    TranscriptionTaskResponse:
+      additionalProperties: {}
+      example:
+        completed_at: 2000-01-23T04:56:07.000+00:00
+        created_at: 2000-01-23T04:56:07.000+00:00
+        error: ""
+        id: id
+        links:
+          self: self
+        metadata:
+          key: ""
+        model: model
+        object: transcription
+        outputs:
+        - duration_seconds: 0.8008281904610115
+          language: language
+          segments:
+          - end_seconds: 6.027456183070403
+            speaker: speaker
+            start_seconds: 1.4658129805029452
+            text: text
+          - end_seconds: 6.027456183070403
+            speaker: speaker
+            start_seconds: 1.4658129805029452
+            text: text
+          text: text
+          words:
+          - confidence: 5.962133916683182
+            end_seconds: 5.637376656633329
+            speaker: speaker
+            start_seconds: 2.3021358869347655
+            text: text
+          - confidence: 5.962133916683182
+            end_seconds: 5.637376656633329
+            speaker: speaker
+            start_seconds: 2.3021358869347655
+            text: text
+        - duration_seconds: 0.8008281904610115
+          language: language
+          segments:
+          - end_seconds: 6.027456183070403
+            speaker: speaker
+            start_seconds: 1.4658129805029452
+            text: text
+          - end_seconds: 6.027456183070403
+            speaker: speaker
+            start_seconds: 1.4658129805029452
+            text: text
+          text: text
+          words:
+          - confidence: 5.962133916683182
+            end_seconds: 5.637376656633329
+            speaker: speaker
+            start_seconds: 2.3021358869347655
+            text: text
+          - confidence: 5.962133916683182
+            end_seconds: 5.637376656633329
+            speaker: speaker
+            start_seconds: 2.3021358869347655
+            text: text
+        routing: ""
+        status: pending
+        usage: ""
+      properties:
+        completed_at:
+          format: date-time
+          nullable: true
+          type: string
+        created_at:
+          format: date-time
+          title: Created At
+          type: string
+        error:
+          allOf:
+          - $ref: "#/components/schemas/TaskError"
+          nullable: true
+        id:
+          title: Id
+          type: string
+        links:
+          $ref: "#/components/schemas/ResourceLinks"
+        metadata:
+          additionalProperties: true
+          title: Metadata
+          type: object
+        model:
+          title: Model
+          type: string
+        object:
+          default: transcription
+          enum:
+          - transcription
+          title: Object
+          type: string
+        outputs:
+          items:
+            $ref: "#/components/schemas/TranscriptionOutput"
+          title: Outputs
+          type: array
+          default: null
+        routing:
+          allOf:
+          - $ref: "#/components/schemas/RoutingInfo"
+          nullable: true
+        status:
+          enum:
+          - pending
+          - running
+          - succeeded
+          - failed
+          - cancelled
+          - expired
+          title: Status
+          type: string
+        usage:
+          allOf:
+          - $ref: "#/components/schemas/Usage"
+          nullable: true
+      required:
+      - created_at
+      - id
+      - links
+      - model
+      - status
+      title: TranscriptionTaskResponse
     Usage:
       additionalProperties: true
       description: Provider-neutral usage fields shared by all three modalities.

@@ -150,7 +150,7 @@ import (
 )
 
 func main() {
-	modality := "modality_example" // string | Filter models by output modality. (optional)
+	modality := "modality_example" // string | Filter models by modality (what the model makes; `transcription`: transcripts). (optional)
 	authorization := "authorization_example" // string | Bearer token: \"Bearer <api-key>\". (optional)
 	xRequestId := "xRequestId_example" // string | Client-supplied request id (echoed back). (optional)
 	ifNoneMatch := "ifNoneMatch_example" // string | Previously returned ETag; unchanged resources return 304. (optional)
@@ -178,7 +178,7 @@ Other parameters are passed through a pointer to a apiListModelLimitsRequest str
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **modality** | **string** | Filter models by output modality. | 
+ **modality** | **string** | Filter models by modality (what the model makes; &#x60;transcription&#x60;: transcripts). | 
  **authorization** | **string** | Bearer token: \&quot;Bearer &lt;api-key&gt;\&quot;. | 
  **xRequestId** | **string** | Client-supplied request id (echoed back). | 
  **ifNoneMatch** | **string** | Previously returned ETag; unchanged resources return 304. | 
@@ -220,7 +220,7 @@ import (
 )
 
 func main() {
-	modality := "modality_example" // string | Filter models by output modality. (optional)
+	modality := "modality_example" // string | Filter models by modality (what the model makes; `transcription`: transcripts). (optional)
 	authorization := "authorization_example" // string | Bearer token: \"Bearer <api-key>\". (optional)
 	xRequestId := "xRequestId_example" // string | Client-supplied request id (echoed back). (optional)
 	ifNoneMatch := "ifNoneMatch_example" // string | Previously returned ETag; unchanged resources return 304. (optional)
@@ -248,7 +248,7 @@ Other parameters are passed through a pointer to a apiListModelsRequest struct v
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **modality** | **string** | Filter models by output modality. | 
+ **modality** | **string** | Filter models by modality (what the model makes; &#x60;transcription&#x60;: transcripts). | 
  **authorization** | **string** | Bearer token: \&quot;Bearer &lt;api-key&gt;\&quot;. | 
  **xRequestId** | **string** | Client-supplied request id (echoed back). | 
  **ifNoneMatch** | **string** | Previously returned ETag; unchanged resources return 304. | 

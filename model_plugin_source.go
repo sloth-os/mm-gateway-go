@@ -1,7 +1,7 @@
 /*
 mm-gateway
 
-Provider-neutral image, video, music, speech and voice cloning gateway.
+Provider-neutral image, video, music, speech, voice cloning and transcription gateway.
 
 API version: 0.1.0
 */

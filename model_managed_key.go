@@ -1,7 +1,7 @@
 /*
 mm-gateway
 
-Provider-neutral image, video, music, speech and voice cloning gateway.
+Provider-neutral image, video, music, speech, voice cloning and transcription gateway.
 
 API version: 0.1.0
 */
@@ -29,6 +29,8 @@ type ManagedKey struct {
 	DefaultImageTag NullableString `json:"default_image_tag,omitempty"`
 	DefaultMusicBackend NullableString `json:"default_music_backend,omitempty"`
 	DefaultMusicTag NullableString `json:"default_music_tag,omitempty"`
+	DefaultTranscriptionBackend NullableString `json:"default_transcription_backend,omitempty"`
+	DefaultTranscriptionTag NullableString `json:"default_transcription_tag,omitempty"`
 	DefaultVideoBackend NullableString `json:"default_video_backend,omitempty"`
 	DefaultVideoTag NullableString `json:"default_video_tag,omitempty"`
 	DenyTags []string `json:"deny_tags,omitempty"`
@@ -422,6 +424,90 @@ func (o *ManagedKey) UnsetDefaultMusicTag() {
 	o.DefaultMusicTag.Unset()
 }
 
+// GetDefaultTranscriptionBackend returns the DefaultTranscriptionBackend field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ManagedKey) GetDefaultTranscriptionBackend() string {
+	if o == nil || IsNil(o.DefaultTranscriptionBackend.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.DefaultTranscriptionBackend.Get()
+}
+
+// GetDefaultTranscriptionBackendOk returns a tuple with the DefaultTranscriptionBackend field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ManagedKey) GetDefaultTranscriptionBackendOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.DefaultTranscriptionBackend.Get(), o.DefaultTranscriptionBackend.IsSet()
+}
+
+// HasDefaultTranscriptionBackend returns a boolean if a field has been set.
+func (o *ManagedKey) HasDefaultTranscriptionBackend() bool {
+	if o != nil && o.DefaultTranscriptionBackend.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetDefaultTranscriptionBackend gets a reference to the given NullableString and assigns it to the DefaultTranscriptionBackend field.
+func (o *ManagedKey) SetDefaultTranscriptionBackend(v string) {
+	o.DefaultTranscriptionBackend.Set(&v)
+}
+// SetDefaultTranscriptionBackendNil sets the value for DefaultTranscriptionBackend to be an explicit nil
+func (o *ManagedKey) SetDefaultTranscriptionBackendNil() {
+	o.DefaultTranscriptionBackend.Set(nil)
+}
+
+// UnsetDefaultTranscriptionBackend ensures that no value is present for DefaultTranscriptionBackend, not even an explicit nil
+func (o *ManagedKey) UnsetDefaultTranscriptionBackend() {
+	o.DefaultTranscriptionBackend.Unset()
+}
+
+// GetDefaultTranscriptionTag returns the DefaultTranscriptionTag field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ManagedKey) GetDefaultTranscriptionTag() string {
+	if o == nil || IsNil(o.DefaultTranscriptionTag.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.DefaultTranscriptionTag.Get()
+}
+
+// GetDefaultTranscriptionTagOk returns a tuple with the DefaultTranscriptionTag field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ManagedKey) GetDefaultTranscriptionTagOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.DefaultTranscriptionTag.Get(), o.DefaultTranscriptionTag.IsSet()
+}
+
+// HasDefaultTranscriptionTag returns a boolean if a field has been set.
+func (o *ManagedKey) HasDefaultTranscriptionTag() bool {
+	if o != nil && o.DefaultTranscriptionTag.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetDefaultTranscriptionTag gets a reference to the given NullableString and assigns it to the DefaultTranscriptionTag field.
+func (o *ManagedKey) SetDefaultTranscriptionTag(v string) {
+	o.DefaultTranscriptionTag.Set(&v)
+}
+// SetDefaultTranscriptionTagNil sets the value for DefaultTranscriptionTag to be an explicit nil
+func (o *ManagedKey) SetDefaultTranscriptionTagNil() {
+	o.DefaultTranscriptionTag.Set(nil)
+}
+
+// UnsetDefaultTranscriptionTag ensures that no value is present for DefaultTranscriptionTag, not even an explicit nil
+func (o *ManagedKey) UnsetDefaultTranscriptionTag() {
+	o.DefaultTranscriptionTag.Unset()
+}
+
 // GetDefaultVideoBackend returns the DefaultVideoBackend field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *ManagedKey) GetDefaultVideoBackend() string {
 	if o == nil || IsNil(o.DefaultVideoBackend.Get()) {
@@ -687,6 +773,12 @@ func (o ManagedKey) ToMap() (map[string]interface{}, error) {
 	if o.DefaultMusicTag.IsSet() {
 		toSerialize["default_music_tag"] = o.DefaultMusicTag.Get()
 	}
+	if o.DefaultTranscriptionBackend.IsSet() {
+		toSerialize["default_transcription_backend"] = o.DefaultTranscriptionBackend.Get()
+	}
+	if o.DefaultTranscriptionTag.IsSet() {
+		toSerialize["default_transcription_tag"] = o.DefaultTranscriptionTag.Get()
+	}
 	if o.DefaultVideoBackend.IsSet() {
 		toSerialize["default_video_backend"] = o.DefaultVideoBackend.Get()
 	}
@@ -757,6 +849,8 @@ func (o *ManagedKey) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "default_image_tag")
 		delete(additionalProperties, "default_music_backend")
 		delete(additionalProperties, "default_music_tag")
+		delete(additionalProperties, "default_transcription_backend")
+		delete(additionalProperties, "default_transcription_tag")
 		delete(additionalProperties, "default_video_backend")
 		delete(additionalProperties, "default_video_tag")
 		delete(additionalProperties, "deny_tags")

@@ -9,6 +9,7 @@ api_management.go
 api_meta.go
 api_music.go
 api_proxy.go
+api_transcription.go
 api_usage.go
 api_videos.go
 client.go
@@ -86,6 +87,14 @@ docs/RoutingInfo.md
 docs/SelectionHealth.md
 docs/TaskError.md
 docs/TextInput.md
+docs/TranscriptSegment.md
+docs/TranscriptWord.md
+docs/TranscriptionAPI.md
+docs/TranscriptionAudioInput.md
+docs/TranscriptionOutput.md
+docs/TranscriptionParameters.md
+docs/TranscriptionRequest.md
+docs/TranscriptionTaskResponse.md
 docs/Usage.md
 docs/UsageAPI.md
 docs/UsagePeriod.md
@@ -176,6 +185,13 @@ model_routing_info.go
 model_selection_health.go
 model_task_error.go
 model_text_input.go
+model_transcript_segment.go
+model_transcript_word.go
+model_transcription_audio_input.go
+model_transcription_output.go
+model_transcription_parameters.go
+model_transcription_request.go
+model_transcription_task_response.go
 model_usage.go
 model_usage_period.go
 model_usage_response.go

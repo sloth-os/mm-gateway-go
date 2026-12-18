@@ -1,7 +1,7 @@
 /*
 mm-gateway
 
-Provider-neutral image, video, music, speech and voice cloning gateway.
+Provider-neutral image, video, music, speech, voice cloning and transcription gateway.
 
 API version: 0.1.0
 */
@@ -225,7 +225,7 @@ type ApiListModelLimitsRequest struct {
 	ifNoneMatch *string
 }
 
-// Filter models by output modality.
+// Filter models by modality (what the model makes; &#x60;transcription&#x60;: transcripts).
 func (r ApiListModelLimitsRequest) Modality(modality string) ApiListModelLimitsRequest {
 	r.modality = &modality
 	return r
@@ -457,7 +457,7 @@ type ApiListModelsRequest struct {
 	ifNoneMatch *string
 }
 
-// Filter models by output modality.
+// Filter models by modality (what the model makes; &#x60;transcription&#x60;: transcripts).
 func (r ApiListModelsRequest) Modality(modality string) ApiListModelsRequest {
 	r.modality = &modality
 	return r

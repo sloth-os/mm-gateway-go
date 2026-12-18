@@ -1,7 +1,7 @@
 /*
 mm-gateway
 
-Provider-neutral image, video, music, speech and voice cloning gateway.
+Provider-neutral image, video, music, speech, voice cloning and transcription gateway.
 
 API version: 0.1.0
 */
@@ -61,6 +61,8 @@ type APIClient struct {
 
 	ProxyAPI *ProxyAPIService
 
+	TranscriptionAPI *TranscriptionAPIService
+
 	UsageAPI *UsageAPIService
 
 	VideosAPI *VideosAPIService
@@ -88,6 +90,7 @@ func NewAPIClient(cfg *Configuration) *APIClient {
 	c.MetaAPI = (*MetaAPIService)(&c.common)
 	c.MusicAPI = (*MusicAPIService)(&c.common)
 	c.ProxyAPI = (*ProxyAPIService)(&c.common)
+	c.TranscriptionAPI = (*TranscriptionAPIService)(&c.common)
 	c.UsageAPI = (*UsageAPIService)(&c.common)
 	c.VideosAPI = (*VideosAPIService)(&c.common)
 

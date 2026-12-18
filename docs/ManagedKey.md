@@ -13,6 +13,8 @@ Name | Type | Description | Notes
 **DefaultImageTag** | Pointer to **NullableString** |  | [optional] 
 **DefaultMusicBackend** | Pointer to **NullableString** |  | [optional] 
 **DefaultMusicTag** | Pointer to **NullableString** |  | [optional] 
+**DefaultTranscriptionBackend** | Pointer to **NullableString** |  | [optional] 
+**DefaultTranscriptionTag** | Pointer to **NullableString** |  | [optional] 
 **DefaultVideoBackend** | Pointer to **NullableString** |  | [optional] 
 **DefaultVideoTag** | Pointer to **NullableString** |  | [optional] 
 **DenyTags** | Pointer to **[]string** |  | [optional] 
@@ -335,6 +337,76 @@ HasDefaultMusicTag returns a boolean if a field has been set.
 `func (o *ManagedKey) UnsetDefaultMusicTag()`
 
 UnsetDefaultMusicTag ensures that no value is present for DefaultMusicTag, not even an explicit nil
+### GetDefaultTranscriptionBackend
+
+`func (o *ManagedKey) GetDefaultTranscriptionBackend() string`
+
+GetDefaultTranscriptionBackend returns the DefaultTranscriptionBackend field if non-nil, zero value otherwise.
+
+### GetDefaultTranscriptionBackendOk
+
+`func (o *ManagedKey) GetDefaultTranscriptionBackendOk() (*string, bool)`
+
+GetDefaultTranscriptionBackendOk returns a tuple with the DefaultTranscriptionBackend field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetDefaultTranscriptionBackend
+
+`func (o *ManagedKey) SetDefaultTranscriptionBackend(v string)`
+
+SetDefaultTranscriptionBackend sets DefaultTranscriptionBackend field to given value.
+
+### HasDefaultTranscriptionBackend
+
+`func (o *ManagedKey) HasDefaultTranscriptionBackend() bool`
+
+HasDefaultTranscriptionBackend returns a boolean if a field has been set.
+
+### SetDefaultTranscriptionBackendNil
+
+`func (o *ManagedKey) SetDefaultTranscriptionBackendNil(b bool)`
+
+ SetDefaultTranscriptionBackendNil sets the value for DefaultTranscriptionBackend to be an explicit nil
+
+### UnsetDefaultTranscriptionBackend
+`func (o *ManagedKey) UnsetDefaultTranscriptionBackend()`
+
+UnsetDefaultTranscriptionBackend ensures that no value is present for DefaultTranscriptionBackend, not even an explicit nil
+### GetDefaultTranscriptionTag
+
+`func (o *ManagedKey) GetDefaultTranscriptionTag() string`
+
+GetDefaultTranscriptionTag returns the DefaultTranscriptionTag field if non-nil, zero value otherwise.
+
+### GetDefaultTranscriptionTagOk
+
+`func (o *ManagedKey) GetDefaultTranscriptionTagOk() (*string, bool)`
+
+GetDefaultTranscriptionTagOk returns a tuple with the DefaultTranscriptionTag field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetDefaultTranscriptionTag
+
+`func (o *ManagedKey) SetDefaultTranscriptionTag(v string)`
+
+SetDefaultTranscriptionTag sets DefaultTranscriptionTag field to given value.
+
+### HasDefaultTranscriptionTag
+
+`func (o *ManagedKey) HasDefaultTranscriptionTag() bool`
+
+HasDefaultTranscriptionTag returns a boolean if a field has been set.
+
+### SetDefaultTranscriptionTagNil
+
+`func (o *ManagedKey) SetDefaultTranscriptionTagNil(b bool)`
+
+ SetDefaultTranscriptionTagNil sets the value for DefaultTranscriptionTag to be an explicit nil
+
+### UnsetDefaultTranscriptionTag
+`func (o *ManagedKey) UnsetDefaultTranscriptionTag()`
+
+UnsetDefaultTranscriptionTag ensures that no value is present for DefaultTranscriptionTag, not even an explicit nil
 ### GetDefaultVideoBackend
 
 `func (o *ManagedKey) GetDefaultVideoBackend() string`
